@@ -1,4 +1,12 @@
 import Aoc2026
 
-def main : IO Unit :=
-  IO.println "Hello, AOC 2026"
+def day01 : IO Unit := do
+  IO.println "Day 01"
+
+  IO.println s!"Part 1: {← Day01.part1 Day01.input}"
+  IO.println s!"Part 2: {← Day01.part2 Day01.input}"
+
+def main : IO Unit := do
+  IO.println "Advent of Code 2026"
+
+  day01
