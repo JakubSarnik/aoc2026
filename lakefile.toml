@@ -1,7 +1,7 @@
 name = "aoc2026"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["Aoc2026"]
+defaultTargets = ["aoc2026"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -16,3 +16,7 @@ rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "Aoc2026"
+
+[[lean_exe]]
+name = "aoc2026"
+root = "Main"
