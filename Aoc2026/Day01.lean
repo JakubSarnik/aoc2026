@@ -11,7 +11,7 @@ def input     := FilePath.mk "inputs/d01.txt"
 def solution (path : FilePath) (cmp : Nat → Nat → Bool) : IO Nat := do
   let mut totals := Std.HashMap.emptyWithCapacity
 
-  for num in ← path.parseLines String.toNat! do
+  for num in String.toNat! <$> (← path.readLines) do
     totals := totals.alter num <| fun x =>
       match x with
         | none => some 1
