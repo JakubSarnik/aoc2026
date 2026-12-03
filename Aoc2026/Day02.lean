@@ -4,8 +4,7 @@ namespace Day02
 
 open System
 
-def testInput := FilePath.mk "test-inputs/d02.txt"
-def input     := FilePath.mk "inputs/d02.txt"
+def input := FilePath.mk "inputs/d02.txt"
 
 def getPosition (c : Char) : Nat := "roygbv".toList.idxOf c
 
