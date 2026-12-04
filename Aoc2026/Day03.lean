@@ -2,10 +2,6 @@ import Aoc2026.Basic
 
 namespace Day03
 
-open System
-
-def input := FilePath.mk "inputs/d03.txt"
-
 def AxisAligned.goesRight (vec : ℤ[i]) : Bool := vec.re >= 1 && vec.im == 0
 def General.goesRight (vec : ℤ[i]) : Bool := vec.re >= 1 && vec.im >= 0
 
@@ -23,13 +19,17 @@ def countSquares (trees : SparseGrid) (goesRight : ℤ[i] → Bool) : Nat :=
 
   trees.vertices.fold (fun count tree => count + processTree tree) 0
 
-def loadGrid (path : FilePath) : IO SparseGrid :=
-  (String.toSparseGrid · (· == '#')) <$> path.readAll
+def loadGrid (input : String) : SparseGrid :=
+  input.toSparseGrid (· == '#')
 
-def part1 (path : FilePath) : IO Nat :=
-  (countSquares · AxisAligned.goesRight) <$> loadGrid path
+def part1 (input : String) : Nat :=
+  countSquares (loadGrid input) AxisAligned.goesRight
 
-def part2 (path : FilePath) : IO Nat :=
-  (countSquares · General.goesRight) <$> loadGrid path
+def part2 (input : String) : Nat :=
+  countSquares (loadGrid input) General.goesRight
+
+def day : Day where
+  part1 := part1
+  part2 := part2
 
 end Day03

@@ -4,6 +4,10 @@ import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
 open System
 
+structure Day where
+  part1 : String → Nat
+  part2 : String → Nat
+
 notation "ℤ[i]" => GaussianInt
 
 instance : Hashable ℤ[i] where
@@ -16,14 +20,6 @@ structure SparseGrid where
   columns : Nat
   vertices : Std.HashSet ℤ[i]
   deriving Repr
-
-def System.FilePath.readLines (path : FilePath) : IO (List String) :=
-  Array.toList <$> IO.FS.lines path
-
-def System.FilePath.readAsLine (path : FilePath) : IO (List Char) :=
-  String.toList <$> IO.FS.readFile path
-
-def System.FilePath.readAll (path : FilePath) : IO String := IO.FS.readFile path
 
 def String.toSparseGrid (str : String) (f : Char → Bool) :
     SparseGrid :=

@@ -3,29 +3,26 @@ import Std.Data.HashMap
 
 namespace Day01
 
-open System
+def solution (input : String) (cmp : Nat → Nat → Bool) : Nat :=
+  Id.run do
+    let mut totals := Std.HashMap.emptyWithCapacity
 
-def testInput := FilePath.mk "test-inputs/d01.txt"
-def input     := FilePath.mk "inputs/d01.txt"
+    for num in input.lines.map String.Slice.toNat! do
+      totals := totals.alter num <| fun x =>
+        match x with
+          | none => some 1
+          | some x => some <| 1 + x
 
-def solution (path : FilePath) (cmp : Nat → Nat → Bool) : IO Nat := do
-  let mut totals := Std.HashMap.emptyWithCapacity
+    let sorted := (fun ⟨k, _⟩ => k)
+      <$> (totals.toArray.qsort (fun ⟨_, v₁⟩ ⟨_, v₂⟩ => cmp v₁ v₂))
 
-  for num in String.toNat! <$> (← path.readLines) do
-    totals := totals.alter num <| fun x =>
-      match x with
-        | none => some 1
-        | some x => some <| 1 + x
+    pure <| sorted[0]! * sorted[1]! * sorted[2]!
 
-  let sorted := (fun ⟨k, _⟩ => k)
-    <$> (totals.toArray.qsort (fun ⟨_, v₁⟩ ⟨_, v₂⟩ => cmp v₁ v₂))
+def part1 (input : String) : Nat := solution input (· > ·)
+def part2 (input : String) : Nat := solution input (· < ·)
 
-  pure <| sorted[0]! * sorted[1]! * sorted[2]!
-
-def part1 (path : FilePath) : IO Nat := solution path (· > ·)
-def part2 (path : FilePath) : IO Nat := solution path (· < ·)
-
-#eval part1 testInput
-#eval part2 testInput
+def day : Day where
+  part1 := part1
+  part2 := part2
 
 end Day01

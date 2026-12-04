@@ -1,26 +1,26 @@
 import Aoc2026
 
-def day01 : IO Unit := do
-  IO.println "Day 01"
+def days : List Day := [
+  Day01.day,
+  Day02.day,
+  Day03.day,
+]
 
-  IO.println s!"Part 1: {← Day01.part1 Day01.input}"
-  IO.println s!"Part 2: {← Day01.part2 Day01.input}"
+def padDay (day : Nat) : String :=
+  if day < 10 then
+    s!"0{day}"
+  else
+    s!"{day}"
 
-def day02 : IO Unit := do
-  IO.println "Day 02"
-
-  IO.println s!"Part 1: {← Day02.part1 Day02.input}"
-  IO.println s!"Part 2: {← Day02.part2 Day02.input}"
-
-def day03 : IO Unit := do
-  IO.println "Day 03"
-
-  IO.println s!"Part 1: {← Day03.part1 Day03.input}"
-  IO.println s!"Part 2: {← Day03.part2 Day03.input}"
+def inputPath (day : Nat) : System.FilePath :=
+  System.FilePath.mk s!"inputs/d{padDay day}.txt"
 
 def main : IO Unit := do
   IO.println "Advent of Code 2026"
 
-  day01
-  day02
-  day03
+  for ⟨day, i⟩ in days.zipIdx do
+    let input ← IO.FS.readFile <| inputPath (i + 1)
+
+    IO.println s!"\nDay {padDay (i + 1)}"
+    IO.println s!"Part 1: {day.part1 input}"
+    IO.println s!"Part 2: {day.part2 input}"
