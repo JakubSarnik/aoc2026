@@ -5,6 +5,7 @@ def days : List Day := [
   Day02.day,
   Day03.day,
   Day04.day,
+  Day05.day,
 ]
 
 def padDay (day : Nat) : String :=
